@@ -147,7 +147,7 @@ void LPIT0_Ch0_IRQHandler(void)
     uint32_t sum = 0;
     for (int i = 0; i < 8; i++)
     {
-        convertAdcChan(29);
+        convertAdcChan(12);
         uint32_t timeout = 10000;
         while (adc_complete() == 0 && timeout > 0)
         {

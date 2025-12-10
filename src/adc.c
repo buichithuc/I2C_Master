@@ -2,12 +2,6 @@
 #include "S32K144.h"
 void ADC_init(void)
 {
-    /* Enable clock for PORTD (PTD15 is ADC0_SE29) */
-    IP_PCC->PCCn[PCC_PORTD_INDEX] |= PCC_PCCn_CGC_MASK;
-    
-    /* Configure PTD15 as ADC input (MUX = 0 for ADC function) */
-    IP_PORTD->PCR[15] = PORT_PCR_MUX(0);  /* MUX=0: Analog/ADC function */
-    
     /* Configure ADC clock source */
     IP_PCC->PCCn[PCC_ADC0_INDEX] &= ~PCC_PCCn_CGC_MASK; /* Disable clock to change PCS */
     IP_PCC->PCCn[PCC_ADC0_INDEX] |= PCC_PCCn_PCS(1);    /* PCS=1: Select SOSCDIV2 */
