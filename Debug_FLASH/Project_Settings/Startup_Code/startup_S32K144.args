@@ -1,0 +1,7 @@
+-c
+-I"D:/S32DS/I2C_Master/include"
+-x assembler-with-cpp
+-DSTART_FROM_FLASH
+-g3
+-mcpu=cortex-m4
+-specs=nosys.specs
